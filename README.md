@@ -5,8 +5,10 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 [![Tests](https://img.shields.io/badge/Tests-9%20Passing-2ea44f?logo=github-actions&logoColor=white)](#automated-testing)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://quick-look-two.vercel.app/)
 [![License](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
 
+> **Live Website:** [https://quick-look-two.vercel.app/](https://quick-look-two.vercel.app/)  
 > A modern, full-stack e-commerce web application for organic skincare and personal care essentials. Built with a clean **Node.js / Express REST API** backend, **modular JavaScript frontend**, **persistent reactive cart state**, **live debounced search/filtering**, and an **automated unit testing suite**.
 
 ---

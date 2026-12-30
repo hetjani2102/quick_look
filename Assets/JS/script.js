@@ -217,7 +217,7 @@
   function showToast(message, icon = 'fas fa-check-circle') {
     if (!DOM.appToast) return;
     DOM.toastMessage.innerHTML = `<i class="${icon}"></i> <span>${message}</span>`;
-    const toast = new bootstrap.Toast(DOM.appToast, { delay: 2800 });
+    const toast = bootstrap.Toast.getOrCreateInstance(DOM.appToast, { delay: 3500 });
     toast.show();
   }
 
@@ -352,7 +352,7 @@
               <button type="button" class="heart-toggle-btn ${isWishlisted ? 'active' : ''}" data-action="toggle-wishlist" data-id="${p.id}" title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}">
                 <i class="${isWishlisted ? 'fas fa-heart' : 'far fa-heart'}"></i>
               </button>
-              <img src="${p.image}" alt="${p.name}" class="img-fluid" loading="lazy">
+              <img src="${p.image}" alt="${p.name}" class="img-fluid">
               <button type="button" class="btn-quickview" data-action="quickview" data-id="${p.id}">
                 Quick View
               </button>
@@ -434,6 +434,8 @@
   }
 
   // --- ORDER BREAKDOWN & PRICING LOGIC ---
+  let breakdownRequestSeq = 0;
+
   function calculateBreakdown() {
     const items = state.cart;
     const itemCount = items.reduce((sum, i) => sum + (Number(i.quantity) || 1), 0);
@@ -483,6 +485,29 @@
 
     updateBadgeCounters();
     updateCartSummaryUI();
+
+    // Sync with server-side authoritative calculation endpoint when cart has items
+    if (items.length > 0 && typeof fetch === 'function') {
+      const reqSeq = ++breakdownRequestSeq;
+      fetch('/api/cart/calculate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items,
+          couponCode: state.appliedCoupon
+        })
+      })
+        .then(res => (res.ok ? res.json() : null))
+        .then(json => {
+          if (reqSeq !== breakdownRequestSeq || !json || !json.data) return;
+          state.breakdown = json.data;
+          updateBadgeCounters();
+          updateCartSummaryUI();
+        })
+        .catch(() => {
+          // Graceful client-side fallback already rendered above
+        });
+    }
   }
 
   // --- RENDER CART DRAWER ---
@@ -846,13 +871,20 @@
       });
     }
 
-    // Sort Dropdown
-    if (DOM.sortSelect) {
-      DOM.sortSelect.addEventListener('change', (e) => {
-        state.sortBy = e.target.value;
+    // Sort Dropdown (Custom Styled Menu)
+    const sortSelectedLabel = document.getElementById('sortSelectedLabel');
+    document.querySelectorAll('.sort-option-btn').forEach(optionBtn => {
+      optionBtn.addEventListener('click', () => {
+        const sortVal = optionBtn.getAttribute('data-sort');
+        const label = optionBtn.getAttribute('data-label') || optionBtn.textContent.trim();
+        state.sortBy = sortVal;
+        if (DOM.sortSelect) DOM.sortSelect.value = sortVal;
+        if (sortSelectedLabel) sortSelectedLabel.textContent = label;
+        document.querySelectorAll('.sort-option-btn').forEach(btn => btn.classList.remove('active'));
+        optionBtn.classList.add('active');
         applyFiltersAndSort();
       });
-    }
+    });
 
     // Navbar Category Dropdown Links
     document.querySelectorAll('.category-nav-link').forEach(link => {

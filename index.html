@@ -113,7 +113,7 @@
                 <div class="container">
                     <div class="row align-items-center text-center">
                         <div class="col-lg-6 mx-auto hero-content">
-                            <p class="hero-subtitle"><strong>NATURAL VITILITY</strong></p>
+                            <p class="hero-subtitle"><strong>NATURAL VITALITY</strong></p>
                             <h1 class="hero-title">
                                 <strong>Ingredients,<br>
                                 Pure Glow.</strong> 
@@ -222,37 +222,8 @@
         <h2 class="section-title text-center mb-2">Trending Products</h2>
         <p class="text-center text-muted mb-4">Discover our top-rated natural, chemical-free personal care essentials</p>
 
-        <!-- Dynamic Filter & Sort Toolbar -->
-        <div class="catalog-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-            <div class="filter-pills-wrap" id="categoryFilterContainer">
-                <button type="button" class="filter-pill active" data-category="all">All Products</button>
-                <button type="button" class="filter-pill" data-category="shampoo">Shampoo</button>
-                <button type="button" class="filter-pill" data-category="facewash">Face Wash</button>
-                <button type="button" class="filter-pill" data-category="sunscreen">Sunscreen</button>
-                <button type="button" class="filter-pill" data-category="serum">Serums</button>
-                <button type="button" class="filter-pill" data-category="bodywash">Body Wash</button>
-                <button type="button" class="filter-pill" data-category="lotion">Lotions</button>
-                <button type="button" class="filter-pill" data-category="facescrub">Face Scrub</button>
-            </div>
-            
-            <div class="d-flex align-items-center flex-wrap gap-3">
-                <span id="productsCount" class="products-count-badge">8 Products</span>
-                <div class="sort-select-wrapper">
-                    <i class="fas fa-arrow-down-wide-short sort-icon"></i>
-                    <select id="sortSelect" class="sort-select" aria-label="Sort products">
-                        <option value="featured">Sort: Featured First</option>
-                        <option value="price-asc">Sort: Price (Low to High)</option>
-                        <option value="price-desc">Sort: Price (High to Low)</option>
-                        <option value="rating-desc">Sort: Highest Rated</option>
-                        <option value="name-asc">Sort: Alphabetical (A to Z)</option>
-                    </select>
-                    <i class="fas fa-chevron-down select-chevron"></i>
-                </div>
-            </div>
-        </div>
-
         <!-- Promotional Spotlight Banner (Clean Vector / Benefit-Driven Showcase) -->
-        <div class="trending-spotlight-card mb-5 p-4 p-lg-5">
+        <div class="trending-spotlight-card mb-4 p-4 p-lg-5">
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
                     <span class="spotlight-tag"><i class="fas fa-sparkles me-1"></i> Clean Beauty • 100% Botanical Extracts</span>
@@ -300,6 +271,39 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Filter & Sort Toolbar -->
+        <div class="catalog-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div class="filter-pills-wrap" id="categoryFilterContainer">
+                <button type="button" class="filter-pill active" data-category="all">All Products</button>
+                <button type="button" class="filter-pill" data-category="shampoo">Shampoo</button>
+                <button type="button" class="filter-pill" data-category="facewash">Face Wash</button>
+                <button type="button" class="filter-pill" data-category="sunscreen">Sunscreen</button>
+                <button type="button" class="filter-pill" data-category="serum">Serums</button>
+                <button type="button" class="filter-pill" data-category="bodywash">Body Wash</button>
+                <button type="button" class="filter-pill" data-category="lotion">Lotions</button>
+                <button type="button" class="filter-pill" data-category="facescrub">Face Scrub</button>
+            </div>
+            
+            <div class="d-flex align-items-center flex-wrap gap-3">
+                <span id="productsCount" class="products-count-badge">8 Products</span>
+                <input type="hidden" id="sortSelect" value="featured">
+                <div class="dropdown sort-dropdown-wrapper">
+                    <button type="button" id="sortDropdownBtn" class="sort-select-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Sort products">
+                        <i class="fas fa-arrow-down-wide-short sort-icon"></i>
+                        <span id="sortSelectedLabel">Sort: Featured First</span>
+                        <i class="fas fa-chevron-down select-chevron"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end sort-dropdown-menu" aria-labelledby="sortDropdownBtn">
+                        <li><button type="button" class="dropdown-item sort-option-btn active" data-sort="featured" data-label="Sort: Featured First">Sort: Featured First</button></li>
+                        <li><button type="button" class="dropdown-item sort-option-btn" data-sort="price-asc" data-label="Sort: Price (Low to High)">Sort: Price (Low to High)</button></li>
+                        <li><button type="button" class="dropdown-item sort-option-btn" data-sort="price-desc" data-label="Sort: Price (High to Low)">Sort: Price (High to Low)</button></li>
+                        <li><button type="button" class="dropdown-item sort-option-btn" data-sort="rating-desc" data-label="Sort: Highest Rated">Sort: Highest Rated</button></li>
+                        <li><button type="button" class="dropdown-item sort-option-btn" data-sort="name-asc" data-label="Sort: Alphabetical (A to Z)">Sort: Alphabetical (A to Z)</button></li>
+                    </ul>
                 </div>
             </div>
         </div>
